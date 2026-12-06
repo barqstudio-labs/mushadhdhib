@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُشذِّب — تنظيف وتنسيق النص العربي</title>
+<meta name="description" content="أداة عربية لتنظيف النص: إزالة التطويل والمحارف الخفية، توحيد المسافات وعلامات الترقيم، تحويل الأرقام، وقياس الكلمات والحروف. تعمل بدون إنترنت وبدون حساب.">
+<meta name="theme-color" content="#0f5132">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">ش</span>
+    <div><h1>مُشذِّب</h1><p>تنظيف وتنسيق النص العربي</p></div>
+  </div>
+  <button id="btnSample" class="ghost small" type="button">نص مثال</button>
+</header>
+
+<main>
+  <section class="card">
+    <label for="input" class="lbl">النص الأصلي</label>
+    <textarea id="input" spellcheck="false" placeholder="الصق النص هنا…"></textarea>
+    <div class="stats" id="inStats"></div>
+  </section>
+
+  <section class="card">
+    <h2>الخطوات</h2>
+    <div class="grid" id="ops"></div>
+    <div class="row">
+      <label for="digits">الأرقام</label>
+      <select id="digits">
+        <option value="keep">اتركها كما هي</option>
+        <option value="latin">حوّلها إلى لاتينية 0-9</option>
+        <option value="arabic">حوّلها إلى عربية ٠-٩</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="quotes">علامات الاقتباس</label>
+      <select id="quotes">
+        <option value="keep">اتركها كما هي</option>
+        <option value="guillemet">« »</option>
+        <option value="straight">" "</option>
+      </select>
+    </div>
+    <div class="presets">
+      <button class="ghost small" data-preset="safe" type="button">تنظيف آمن</button>
+      <button class="ghost small" data-preset="design" type="button">نص لتصميم</button>
+      <button class="ghost small" data-preset="full" type="button">تنظيف كامل</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="head-row">
+      <h2>الناتج</h2>
+      <div class="acts">
+        <button id="btnCopy" class="primary small" type="button">نسخ الناتج</button>
+        <button id="btnChain" class="ghost small" type="button">اجعله المدخل</button>
+      </div>
+    </div>
+    <textarea id="output" readonly spellcheck="false" placeholder="الناتج يظهر هنا…"></textarea>
+    <div class="stats" id="outStats"></div>
+    <ul id="report" class="report"></ul>
+  </section>
+
+  <section class="card" id="repeatsCard" hidden>
+    <h2>كلمات متكرّرة متتالية</h2>
+    <ul id="repeats" class="report"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>يعمل بدون إنترنت · بدون حساب · لا يُرسل نصك إلى أي مكان</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

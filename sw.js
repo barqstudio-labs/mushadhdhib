@@ -1,4 +1,4 @@
-var CACHE = 'mushadhdhib-v4';
+var CACHE = 'mushadhdhib-v5';
 var PREFIX = 'mushadhdhib-';
 var ASSETS = ['./', './index.html', './app.js', './styles.css', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {

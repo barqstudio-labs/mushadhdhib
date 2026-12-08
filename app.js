@@ -200,9 +200,24 @@
 
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS.charAt(+d); }); }
 
+  /* جمع وتمييز عربي موحّد: ٠ لا … · ١ مفرد · ٢ مثنى · ٣–١٠ جمع · ١١+ مفرد منصوب */
+  var PLURAL = {
+    words: { zero: 'لا كلمات', one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمة' },
+    chars: { zero: 'لا حروف', one: 'حرف واحد', two: 'حرفان', few: 'حروف', many: 'حرفًا' },
+    lines: { zero: 'لا أسطر', one: 'سطر واحد', two: 'سطران', few: 'أسطر', many: 'سطرًا' }
+  };
+  function arCount(n, f) {
+    n = Math.abs(Math.trunc(Number(n) || 0));
+    if (n === 0) return f.zero;
+    if (n === 1) return f.one;
+    if (n === 2) return f.two;
+    if (n >= 3 && n <= 10) return ar(n) + ' ' + f.few;
+    return ar(n) + ' ' + f.many;
+  }
+
   function fmt(s) {
     var st = stats(s);
-    return ar(st.words) + ' كلمة · ' + ar(st.chars) + ' حرف · ' + ar(st.lines) + ' سطر';
+    return arCount(st.words, PLURAL.words) + ' · ' + arCount(st.chars, PLURAL.chars) + ' · ' + arCount(st.lines, PLURAL.lines);
   }
 
   function render() {

@@ -14,6 +14,7 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
 }
 @media (prefers-color-scheme: dark){
   :root{
+    color-scheme:dark;
     --bg:#16130f; --bg-2:#1e1a15; --card:#1c1813;
     --ink:#f2ece2; --muted:#a99f90; --ink-3:#8f8577;
     --brand:#bb93ce; --brand-deep:#ddc3e9; --brand-soft:#2a1b30; --brand-line:#47354f;

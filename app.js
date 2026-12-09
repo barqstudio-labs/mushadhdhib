@@ -144,10 +144,13 @@
   function repeatedWords(s) {
     var words = String(s || '').split(/\s+/).filter(Boolean);
     var out = [];
+    var strip = function (w) { return w.replace(/[،؛؟.:!«»"'()\[\]]/g, ''); };
     for (var i = 1; i < words.length; i++) {
-      var a = words[i - 1].replace(/[،؛؟.:!]/g, '');
-      var b = words[i].replace(/[،؛؟.:!]/g, '');
-      if (a && a === b) out.push(a);
+      var a = strip(words[i - 1]);
+      var b = strip(words[i]);
+      if (!a || !b) continue;
+      if (a === b) { out.push(a); continue; }
+      if (b.length === a.length + 1 && b.charAt(0) === 'و' && b.slice(1) === a) out.push(a);
     }
     return out;
   }
@@ -204,6 +207,8 @@
   var PLURAL = {
     words: { zero: 'لا كلمات', one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمة' },
     chars: { zero: 'لا حروف', one: 'حرف واحد', two: 'حرفان', few: 'حروف', many: 'حرفًا' },
+    repeat: { zero: '', one: 'مرة واحدة', two: 'مرتين', few: 'مرات', many: 'مرة' },
+    charsAll: { zero: 'لا محارف', one: 'محرف واحد', two: 'محرفان', few: 'محارف', many: 'محرفًا' },
     lines: { zero: 'لا أسطر', one: 'سطر واحد', two: 'سطران', few: 'أسطر', many: 'سطرًا' }
   };
   function arCount(n, f) {
@@ -217,7 +222,7 @@
 
   function fmt(s) {
     var st = stats(s);
-    return arCount(st.words, PLURAL.words) + ' · ' + arCount(st.chars, PLURAL.chars) + ' · ' + arCount(st.lines, PLURAL.lines);
+    return arCount(st.words, PLURAL.words) + ' · ' + arCount(st.charsNoSpace, PLURAL.chars) + ' · ' + arCount(st.chars, PLURAL.charsAll) + ' · ' + arCount(st.lines, PLURAL.lines);
   }
 
   function render() {
@@ -241,7 +246,11 @@
     if (rep.length) {
       repeatsCard.hidden = false;
       repeatsEl.innerHTML = '';
-      rep.slice(0, 20).forEach(function (w) { repeatsEl.appendChild(li('«' + w + '» مكرّرة مرتين متتاليتين')); });
+      var seen = {};
+      rep.forEach(function (w) { seen[w] = (seen[w] || 0) + 1; });
+      Object.keys(seen).slice(0, 20).forEach(function (w) {
+        repeatsEl.appendChild(li('«' + w + '» مكرّرة ' + arCount(seen[w] + 1, PLURAL.repeat) + ' متتالية'));
+      });
     } else { repeatsCard.hidden = true; }
   }
 

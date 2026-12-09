@@ -5,7 +5,7 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
 :root{
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px;
   --bg:#faf8f4; --bg-2:#f2eee6; --card:#fffdfa;
-  --ink:#1b2019; --muted:#6a6f63; --ink-3:#8d9187;
+  --ink:#1b2019; --muted:#6a6f63; --ink-3:#64685c;
   --brand:#0f5132; --brand-deep:#0a3a24; --brand-soft:#e4efe8; --brand-line:#c3dbcd;
   --line:#e5dfd4; --line-strong:#d4cbbd;
   --warn:#8a5300; --warn-soft:#fdf1dc;

@@ -12,3 +12,7 @@ header.top .brand b, header.top .brand strong, header.top .brand-name { font-siz
   background: var(--surface); border-top: 1px solid var(--line); }
 .acts .primary, .acts .ghost { min-height: 44px; flex: 1 1 auto; }
 main { padding-bottom: 72px; }
+/* تصحيح القياس: رأس ٥٢ بالظبط + زاوية الكارت ١٢ */
+.top { height: var(--header-h); box-sizing: border-box; }
+.top .brand { height: 32px; }
+main .card { border-radius: 12px; }

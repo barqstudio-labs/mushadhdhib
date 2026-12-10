@@ -16,3 +16,8 @@ main { padding-bottom: 72px; }
 .top { height: var(--header-h); box-sizing: border-box; }
 .top .brand { height: 32px; }
 main .card { border-radius: 12px; }
+/* حاوي اللوجو ٣٢ · العنوان ١٧ · الوصف تحت الهيدر */
+.top .brand .logo { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+.top .brand .logo svg { width: 32px; height: 32px; }
+.top .brand h1 { font-size: 17px; }
+main > .sub { display: block; margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--muted, #675f6d); }

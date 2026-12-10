@@ -1,0 +1,14 @@
+/* ---------- تشريح الغلاف (مواصفة ٩ ديسمبر) — مُشذّب ---------- */
+/* المحور ١ — h-compact: ٥٢px · عنوان ١٧ · مربع ٣٢ */
+:root { --header-h: 52px; }
+header.top { min-height: var(--header-h); padding-top: 4px; padding-bottom: 4px; }
+header.top .logo svg { width: 32px; height: 32px; }
+header.top .brand b, header.top .brand strong, header.top .brand-name { font-size: 17px; }
+/* المحور ٢ — زاوية الكارت ١٢px + المحور ٣ — حشو ١٦px */
+.card { border-radius: var(--r-md); padding: var(--s-4); }
+/* المحور ٤ — الإجراء الأساسي شريط ثابت سفلي (٦٤px، زر ٤٤px) */
+.acts { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; display: flex; gap: 8px;
+  height: 64px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--line); }
+.acts .primary, .acts .ghost { min-height: 44px; flex: 1 1 auto; }
+main { padding-bottom: 72px; }

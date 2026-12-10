@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="shell.css?v=2">
+<link rel="stylesheet" href="shell.css?v=3">
 <style>
 .ops-note{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
 </style>
@@ -18,12 +18,13 @@
 <body>
 <header class="top">
   <div class="brand"><span class="logo"><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><defs><linearGradient id="ms" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d4b90"/><stop offset="1" stop-color="#3f2149"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#ms)"/><path d="M8 12.6h12.4M8 17.2h9.2M8 21.8h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M23.4 8.2l1.1 2.3 2.3 1.1-2.3 1.1-1.1 2.3-1.1-2.3-2.3-1.1 2.3-1.1z" fill="#fff" opacity=".92"/></svg></span>
-    <div><h1>مُشذِّب</h1><p>تنظيف وتنسيق النص العربي</p></div>
+    <div><h1>مُشذِّب</h1></div>
   </div>
   <button id="btnSample" class="ghost small" type="button">نص مثال</button>
 </header>
 
 <main>
+  <p class="sub">تنظيف وتنسيق النص العربي</p>
   <section class="card">
     <label for="input" class="lbl">النص الأصلي</label>
     <textarea id="input" spellcheck="false" placeholder="الصق النص هنا…"></textarea>
